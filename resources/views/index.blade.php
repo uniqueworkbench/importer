@@ -74,7 +74,7 @@
                         </div>
                         <div class="flex items-center gap-3">
                             <x-pill :color="$color">{{ $status }}</x-pill>
-                            <form method="POST" action="{{ $to('destroy', $run) }}" onsubmit="return confirm('Delete this import\'s file and results? What it imported stays.')">
+                            <form method="POST" action="{{ $to('destroy', $run) }}" data-confirm="Delete this import's file and results? What it imported stays." data-confirm-title="Delete import" data-confirm-button="Delete">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-zinc-400 hover:text-bt_primary-600" title="Delete" aria-label="Delete {{ $run->filename }}"><i class="fa-solid fa-trash-can"></i></button>
                             </form>

@@ -33,8 +33,10 @@
                 <button type="submit" class="text-zinc-600 hover:text-zinc-900" title="Work the preview out again"><i class="fa-solid fa-rotate me-1.5"></i>Check again</button>
             </form>
         </div>
+        {{-- data-confirm asks first (shared-ui's custom dialog); the dialog's own cancelled submit is skipped, the confirmed one marks it busy --}}
         <form method="POST" action="{{ $to('run', $run) }}" x-data="{ busy: false }"
-              @submit="if (busy || ! confirm(@js('Import ' . $doing . ' ' . Str::plural('row', $doing) . ' now?'))) { $event.preventDefault(); return; } busy = true">
+              data-confirm="{{ 'Import ' . $doing . ' ' . Str::plural('row', $doing) . ' now?' }}" data-confirm-title="Import" data-confirm-button="Import"
+              @submit="if ($event.defaultPrevented) return; if (busy) { $event.preventDefault(); return; } busy = true">
             @csrf
             <button type="submit" :disabled="busy" @disabled($doing === 0)
                     class="inline-flex items-center px-4 py-2 rounded-md font-semibold text-sm bg-bt_primary-600 text-white hover:bg-bt_primary-700 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-bt_primary-500 focus:ring-offset-2">
